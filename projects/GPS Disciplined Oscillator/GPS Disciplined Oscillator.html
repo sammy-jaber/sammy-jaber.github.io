@@ -197,6 +197,27 @@ footer p{margin:0}
           <tr><td>REQ-18</td><td>Mechanical</td><td>Each 10&nbsp;MHz output shall use a BNC connector.</td></tr>
           <tr><td>REQ-19</td><td>Mechanical</td><td>The 1&nbsp;PPS output shall use a BNC connector.</td></tr>
           <tr><td>REQ-20</td><td>Mechanical</td><td>The system shall fit inside an aluminium extrusion enclosure with external dimensions of no more than 165 × 46 × 120&nbsp;mm (W × H × L).</td></tr>
+          <tr><td>REQ-21</td><td>FPGA</td><td>The FPGA design shall be written entirely in synthesisable VHDL, with no soft-core processor.</td></tr>
+          <tr><td>REQ-22</td><td>FPGA</td><td>Each VHDL module shall be verified by a self-checking testbench before integration.</td></tr>
+          <tr><td>REQ-23</td><td>FPGA</td><td>The following read-only status registers shall be accessible over the USB serial interface: firmware build version, lock state (warming up, acquiring, locked or holdover), latest TDC phase error, current EFC DAC value and number of GNSS satellites in use.</td></tr>
+          <tr><td>REQ-24</td><td>FPGA</td><td>The control loop time constant shall be user-configurable over the USB serial interface.</td></tr>
+          <tr><td>REQ-25</td><td>FPGA</td><td>The 1&nbsp;PPS output offset shall be user-configurable over the USB serial interface, to compensate for antenna cable delay.</td></tr>
+          <tr><td>REQ-26</td><td>FPGA</td><td>The EFC DAC value shall be manually settable over the USB serial interface, with the control loop disabled, for calibration and holdover testing.</td></tr>
+          <tr><td>REQ-27</td><td>FPGA</td><td>User-configurable settings shall be stored in non-volatile memory and restored at power-up.</td></tr>
+          <tr><td>REQ-28</td><td>FPGA</td><td>The FPGA project shall be fully reproducible from a Tcl build script held under version control, without committing generated project files.</td></tr>
+          <tr><td>REQ-29</td><td>FPGA</td><td>The 1&nbsp;PPS output shall be held inactive until the system has reached the locked state.</td></tr>
+          <tr><td>REQ-29</td><td>FPGA</td><td>The 1&nbsp;PPS output shall be held inactive until the system has first reached the locked state.</td></tr>
+          <tr><td>REQ-30</td><td>FPGA</td><td>All timing-critical logic shall run in the OCXO clock domain.</td></tr>
+          <tr><td>REQ-31</td><td>FPGA</td><td>The FPGA design shall meet all timing constraints with no failing paths.</td></tr>
+          <tr><td>REQ-32</td><td>FPGA</td><td>The FPGA design shall use no more than 50&nbsp;% of the available logic resources, to allow for future features.</td></tr>
+          <tr><td>REQ-33</td><td>FPGA</td><td>The VHDL shall use only the IEEE numeric_std library for arithmetic, with vendor-specific primitives limited to clocking resources.</td></tr>
+          <tr><td>REQ-34</td><td>FPGA</td><td>Synthesis shall complete with no inferred latches and no critical warnings.</td></tr>
+          <tr><td>REQ-35</td><td>FPGA</td><td>The FPGA shall configure from external SPI flash at power-up, and the flash shall be reprogrammable over the USB interface.</td></tr>
+          <tr><td>REQ-36</td><td>Interface</td><td>A front-panel indicator shall show whether the system is warming up, acquiring, locked or in holdover.</td></tr>
+          <tr><td>REQ-37</td><td>Function</td><td>The lock state shall only be declared once the phase error has remained below a configurable threshold for a configurable period.</td></tr>
+          <tr><td>REQ-38</td><td>Function</td><td>The system shall detect an open-circuit or short-circuit antenna and report the fault over the USB serial interface.</td></tr>
+          <tr><td>REQ-39</td><td>Environmental</td><td>The system shall meet its performance requirements over an ambient temperature range of 0 to 40&nbsp;°C.</td></tr>
+          <tr><td>REQ-40</td><td>Power</td><td>The total power consumption shall not exceed 15&nbsp;W during OCXO warm-up, or 8&nbsp;W in steady state.</td></tr>
         </tbody>
       </table>
     </div>
@@ -244,7 +265,7 @@ footer p{margin:0}
     <h2>Files and links</h2>
     <ul class="links">
       <li><a aria-disabled="true">Schematic (PDF)</a></li>
-      <li><a aria-disabled="true">Source code</a></li>
+      <li><a href="https://github.com/sammy-jaber/gpsdo-fpga">Source code</a></li>
     </ul>
   </article>
 </main>
