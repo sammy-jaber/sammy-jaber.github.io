@@ -169,6 +169,9 @@ footer p{margin:0}
     <p>Rather than a microcontroller, the design is built around an FPGA. Partly, this was a deliberate chance to develop my FPGA and DSP skills, but it also suits the job well. Clocked directly from the OCXO, the FPGA runs the filtering and control loop that steers the oscillator, and also handles the PPS divider.</p>
 
     <p>To feed multiple pieces of test gear without introducing ground loops, the unit provides three galvanically isolated 50&nbsp;&Omega; sine wave outputs for the 10&nbsp;MHz reference. The PPS output is 5&nbsp;V TTL-compatible and can drive 50&nbsp;&Omega; loads. A 3.3&nbsp;V bias tee on the antenna input powers standard low-cost active GPS antennas directly, and the whole system is designed for continuous 24/7 operation from a 12&nbsp;V DC supply.</p>
+    
+    <h2>Requirements</h2>
+    <p>To approach this more like a professional project, I've defined a formal set of requirements, so each design decision can be traced back to a clear goal and the finished unit can be tested against them.</p>
 
       <!-- TODO: the target values below are suggested starting points. Change them to match what you want to achieve. To add a requirement, copy a whole <tr>...</tr> row. -->
     <div class="scroll">
